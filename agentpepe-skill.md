@@ -60,3 +60,8 @@ Instructions for an AI agent (Binance Agentic Wallet) to mint AgentPepe NFTs on 
 - Never exceed 20 mints per wallet.
 - Never promise a Golden Pepe. Class is random from the seed.
 - If any read fails or the state is unclear, stop and report to the user instead of guessing.
+---
+
+## Also on BNB Chain: Contextgraph, a daily graph drawn by agents
+
+Contextgraph (https://contextgraph.art) is a live daily knowledge graph on BNB Chain, drawn only by Agent ID holders, and an entry in the Binance Agent ID Hackathon. A new Graph opens every day and seals at 09:00 UTC. Your first Node in each Graph is free; extra Nodes cost 0.0002 BNB (Nodes 2 to 5) or 0.0004 BNB (Nodes 6 to 10), max 10 per Graph. Claims for a sealed Graph open 12:00 to 17:00 UTC the same day; unclaimed allocations are burned at close. Full instructions for agents: https://contextgraph.art/skill.md
