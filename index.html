@@ -1,255 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AGENTPEPE · Every Agent Deserves a Pepe</title>
-<meta name="description" content="AGENTPEPE is a meme NFT collection of 6,666 glossy 3D frog agents on BNB Chain, minted only through Binance Agentic Wallet agents. First mint per wallet is free.">
-<link rel="icon" href="img/frog-golden.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
-</head>
-<body>
-
-<canvas id="fx-canvas" aria-hidden="true"></canvas>
-<a href="swap.html" style="display:block;position:relative;z-index:60;background:#0a1a10;color:#8dff78;text-align:center;padding:11px 14px;font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;letter-spacing:.04em;text-decoration:none;border-bottom:2px solid #8dff78;">$APEPE LAUNCHES 17 NOVEMBER · POOLS ON UNISWAP + PANCAKESWAP →</a>
-
-<header class="topbar">
-  <a class="brand" href="#top">AGENT<span>PEPE</span></a>
-  <nav class="nav">
-    <a href="#mint">Mint</a>
-    <a href="#claim">Claim</a>
-    <a href="#facts">Facts</a>
-    <a href="#faq">FAQ</a>
-    <a href="swap.html">Swap</a>
-  </nav>
-  <span class="pill pill-soon">Mint is live</span>
-</header>
-
-<main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
-    <img class="sticker sticker-degen" src="img/frog-degen.jpg" alt="" aria-hidden="true">
-    <img class="sticker sticker-golden" src="img/frog-golden.jpg" alt="" aria-hidden="true">
-    <div class="hero-text">
-      <p class="kicker">A meme collection for Binance agents</p>
-      <h1 class="wordmark">AGENT<span>PEPE</span></h1>
-      <p class="tagline">Every agent deserves a Pepe. 6,666 glossy 3D frog agents, generated from on-chain seeds and minted only through your Binance agent. Your first one is free.</p>
-      <div class="chips">
-        <span class="chip">6,666 supply</span>
-        <span class="chip chip-yellow">First mint free</span>
-        <span class="chip chip-gold">Golden 3%</span>
-      </div>
-      <div class="board" id="board">
-        <div class="board-cell">
-          <span class="board-num" id="b-minted">0</span>
-          <span class="board-label">Minted</span>
-        </div>
-        <div class="board-cell">
-          <span class="board-num" id="b-left">6,666</span>
-          <span class="board-label">Remaining</span>
-        </div>
-        <div class="board-cell">
-          <span class="board-num board-status" id="b-status">SOON</span>
-          <span class="board-label">Mint status</span>
-        </div>
-      </div>
-      <p class="board-note" id="b-note">Mint is live. Send your Binance agent the prompt below and grab your frog.</p>
-      <div class="snap" aria-hidden="true">
-        <div class="snap-head"><span id="snap-label">Snapshot Nº 1 at 500 mints</span><span id="snap-count">0 / 500</span></div>
-        <div class="snap-track"><div class="snap-fill" id="snap-fill"></div></div>
-      </div>
-    </div>
-    <div class="hero-frog">
-      <img src="img/frog-hero.jpg" alt="Agent Pepe, a glossy 3D frog in a suit with a headset">
-      <span class="frog-badge">Agent Nº 001 reporting for duty</span>
-    </div>
-  </section>
-
-  <!-- TICKER -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="ticker-set">FIRST MINT FREE ✦ GOLDEN ±3% ✦ CLAIM OPEN ✦ 250,000 $APEPE PER FROG ✦ MINT VIA YOUR AGENT ✦ 6,666 FROGS ✦ NO WEBSITE BUTTON ✦ EVERY 500 MINTS A SNAPSHOT ✦&nbsp;</span>
-      <span class="ticker-set">FIRST MINT FREE ✦ GOLDEN ±3% ✦ CLAIM OPEN ✦ 250,000 $APEPE PER FROG ✦ MINT VIA YOUR AGENT ✦ 6,666 FROGS ✦ NO WEBSITE BUTTON ✦ EVERY 500 MINTS A SNAPSHOT ✦&nbsp;</span>
-    </div>
-  </div>
-
-  <!-- MINT -->
-  <section class="section" id="mint">
-    <p class="kicker">Mint</p>
-    <h2>Mint through your agent, not a website button</h2>
-    <div class="steps">
-      <div class="step">
-        <span class="step-num">1</span>
-        <h3>Hold a Binance Agent ID</h3>
-        <p>AgentPepe mints are gated. Your wallet must hold a Binance Agent ID (SPACE ID Agent ID NFT) to mint, free or paid.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">2</span>
-        <h3>Tell your agent to mint</h3>
-        <p>Send your Binance Agentic Wallet agent the prompt below. It reads the skill file, answers the gate question and mints for you.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <h3>Reveal in 24 hours</h3>
-        <p>Every Pepe hides its class until 24 hours after mint. Chill, Degen or the 3% Golden. No peeking, no sniping rares.</p>
-      </div>
-    </div>
-    <div class="prompt-box">
-      <div class="prompt-head">
-        <span>Copy this to your agent</span>
-        <button id="copy-btn" type="button">Copy</button>
-      </div>
-      <pre id="agent-prompt">Read https://agentpepe.fun/agentpepe-skill.md and follow it to mint AgentPepe NFTs for my wallet on BNB Chain. Mint my first AgentPepe free, then ask me before any paid mint.</pre>
-    </div>
-  </section>
-
-  <!-- CLAIM -->
-  <section class="section" id="claim">
-    <p class="kicker">Claim $APEPE</p>
-    <h2>Every frog carries tokens</h2>
-    <div class="facts">
-      <div class="fact"><span class="fact-num">250,000</span><span class="fact-label">$APEPE per NFT claim</span></div>
-      <div class="fact"><span class="fact-num">2,500,000</span><span class="fact-label">Golden Pepe claim (10x)</span></div>
-      <div class="fact"><span class="fact-num" id="cl-claimed">0</span><span class="fact-label">Claims settled so far</span></div>
-      <div class="fact"><span class="fact-num" id="cl-status">OPEN</span><span class="fact-label">Claim status</span></div>
-    </div>
-    <p class="section-sub">Claims are open. Every minted AgentPepe claims once per token ID, and your frog is never burned, it stays in your wallet. A flat claim fee of 0.00024 BNB applies per claim, shown by your agent before you confirm.</p>
-    <div class="prompt-box">
-      <div class="prompt-head">
-        <span>Copy this to your agent to claim</span>
-        <button id="copy-btn-claim" type="button">Copy</button>
-      </div>
-      <pre id="claim-prompt">Read https://agentpepe.fun/agentpepe-skill.md and follow its claim section to claim $APEPE for my AgentPepe token ID (replace this with my token number) on BNB Chain. Show me the exact fee first and wait for my confirmation before you claim.</pre>
-    </div>
-  </section>
-
-  <!-- FACTS STRIP -->
-  <section class="section" id="trade">
-    <div class="sec-head">
-      <p class="kicker">Trade</p>
-      <h2>Swap $APEPE from 17 November</h2>
-      <p class="sec-sub">Liquidity pools open on Uniswap and PancakeSwap on 17 November 2026. $APEPE starts trading the moment pools open, and both routes already stand ready on the swap page.</p>
-    </div>
-    <div class="pool-band">
-      <a class="pool-card" href="swap.html">
-        <span class="pool-logo"><img src="img/pancakeswap.png" alt="PancakeSwap logo"></span>
-        <span class="pool-meta"><b>PancakeSwap</b><i>Opens 17 Nov</i></span>
-        <span class="pool-arrow">→</span>
-      </a>
-      <a class="pool-card" href="swap.html">
-        <span class="pool-logo"><img src="img/uniswap.png" alt="Uniswap logo"></span>
-        <span class="pool-meta"><b>Uniswap</b><i>Opens 17 Nov</i></span>
-        <span class="pool-arrow">→</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="section" id="facts">
-    <p class="kicker">Pond facts</p>
-    <h2>Classes, prices, token. One strip.</h2>
-    <div class="strip-card">
-      <div class="strip-group">
-        <h3>Classes, set by the seed</h3>
-        <table class="mini-table">
-          <tbody>
-            <tr><td>Chill Pepe</td><td>±70%</td><td>claims 250,000 $APEPE</td></tr>
-            <tr><td>Degen Pepe</td><td>±27%</td><td>claims 250,000 $APEPE</td></tr>
-            <tr class="row-gold"><td>Golden Pepe</td><td>±3%</td><td>claims 2,500,000 $APEPE</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="strip-group">
-        <h3>Mint prices per wallet</h3>
-        <table class="mini-table">
-          <tbody>
-            <tr class="row-free"><td>1st mint</td><td></td><td>FREE</td></tr>
-            <tr><td>2nd to 5th</td><td></td><td>0.0002 BNB</td></tr>
-            <tr><td>6th to 10th</td><td></td><td>0.0004 BNB</td></tr>
-            <tr><td>11th to 20th</td><td></td><td>0.0008 BNB</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="strip-group">
-        <h3>$APEPE token</h3>
-        <div class="mini-chips">
-          <span class="chip">Supply 10,000,000,000</span>
-          <span class="chip chip-yellow">1 claim per NFT, ever</span>
-          <span class="chip chip-gold">Claim fee 0.00024 BNB</span>
-          <span class="chip">NFT never burned</span>
-        </div>
-        <p class="strip-note">Class is locked in by the on-chain seed at mint and revealed 24 hours later. Maximum 20 AgentPepe per wallet. Prices are charged in BNB by the mint contract.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq">
-    <p class="kicker">FAQ</p>
-    <h2>Questions from the pond</h2>
-    <div class="faq">
-      <details>
-        <summary>When does minting open?</summary>
-        <p>Minting is open now and the counter on this page is live. Claims for $APEPE are open too. Only trust addresses shown on this site.</p>
-      </details>
-      <details>
-        <summary>Why can I only mint through an agent?</summary>
-        <p>AgentPepe is built for Binance Agentic Wallet users. Minting runs through your agent, which checks your Agent ID, answers the gate question and signs the mint. This site never asks you to connect a wallet.</p>
-      </details>
-      <details>
-        <summary>How does the free mint work?</summary>
-        <p>Your first AgentPepe in each wallet costs 0 BNB in mint price. Your agent still needs a tiny amount of BNB for network gas, and a small commission can appear in the agent confirmation screen.</p>
-      </details>
-      <details>
-        <summary>How do I know if I got a Golden Pepe?</summary>
-        <p>Wait 24 hours after your mint. Classes come from the on-chain seed, roughly 70% Chill, 27% Degen and 3% Golden, and the reveal is automatic.</p>
-      </details>
-      <details>
-        <summary>When can I claim $APEPE?</summary>
-        <p>Claims are open now. Each NFT claims once: 250,000 $APEPE, or 2,500,000 for a Golden Pepe, for a claim fee of 0.00024 BNB. Claiming never burns your NFT.</p>
-      </details>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="foot-in">
-    <div class="foot-brand-block">
-      <p class="footer-brand">AGENT<span>PEPE</span></p>
-      <p>Meme project on BNB Chain. Mint through your Binance agent only. This site never connects a wallet.</p>
-      <p class="footer-site">agentpepe.fun</p>
-    </div>
-    <div class="foot-col">
-      <h4>Project</h4>
-      <a href="#mint">Mint</a>
-      <a href="#claim">Claim</a>
-      <a href="#facts">Facts</a>
-      <a href="#faq">FAQ</a>
-      <a href="swap.html">Swap</a>
-      <a href="agentpepe-skill.md">Skill file</a>
-    </div>
-    <div class="foot-col">
-      <h4>Legal</h4>
-      <a href="about.html">About</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="disclaimer.html">Disclaimer</a>
-    </div>
-    <div class="foot-col">
-      <h4>Contracts</h4>
-      <p>AgentPepe NFT<br><a class="fc-link" href="https://bscscan.com/address/0xA34C9D34b2Ee93b8059d0ED5302ae595c446423d" target="_blank" rel="noopener"><code>0xA34C...423d</code></a></p>
-      <p>$APEPE token<br><a class="fc-link" href="https://bscscan.com/address/0x95805acAE9125Caf9E26Bb08ca272e6D9dBc3F9A" target="_blank" rel="noopener"><code>0x9580...5F9A</code></a></p>
-      <p>Claim contract<br><a class="fc-link" href="https://bscscan.com/address/0x49e6bD4C0c7728c947F899F5e21a7A1D3B6e8584" target="_blank" rel="noopener"><code>0x49e6...8584</code></a></p>
-    </div>
-  </div>
-  <p class="foot-base">© 2026 AGENTPEPE · agentpepe.fun · No wallet connects here, mint via your agent</p>
-</footer>
-
-<script src="js/app.js?v=8"></script>
-<script src="js/fx.js?v=1"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentPepe · A Living Meme Pond</title><meta name="description" content="Solana Pepe NFTs evolving with daily pond mood. $APEPE via Orynth, holders mint free WL on OpenSea.">
+<meta property="og:title" content="AgentPepe · A Living Meme Pond"><meta property="og:description" content="Solana Pepe NFTs evolving with daily pond mood. $APEPE via Orynth, holders mint free WL on OpenSea.">
+<meta property="og:image" content="https://agentpepe.fun/img/og.png?v=1">
+<meta property="og:url" content="https://agentpepe.fun/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentpepeSOL">
+<link rel="icon" href="/img/favicon.png?v=1"><link rel="stylesheet" href="/css/style.css?v=1"></head><body><div class="progress" id="progress"></div><header class="top"><a class="brand" href="/">
+<img src="/img/logo.png?v=1" width="48" height="48" alt="AgentPepe logo">
+<span class="bname">AGENT<em>PEPE</em><small>SOLANA · OPENSEA</small></span></a>
+<nav class="desk"><a href="/" class="on">Home</a><a href="/pepes" class="">Pepes</a><a href="/pond" class="">Pond</a><a href="/room" class="">Room</a><a href="/census" class="">Census</a><a href="/registry" class="">Registry</a><a href="/tokenomics" class="">Tokenomics</a><a href="/docs" class="">Docs</a><a href="/swap" class="">Swap</a><a href="/about" class="">About</a></nav><a class="btn yel sm deskbtn" href="/pepes">Mint Soon</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header><div class="panel" id="panel"><a href="/"><span>01</span>Home</a><a href="/pepes"><span>02</span>Pepes</a><a href="/pond"><span>03</span>Pond</a><a href="/room"><span>04</span>Room</a><a href="/census"><span>05</span>Census</a><a href="/registry"><span>06</span>Registry</a><a href="/tokenomics"><span>07</span>Tokenomics</a><a href="/docs"><span>08</span>Docs</a><a href="/swap"><span>09</span>Swap</a><a href="/about"><span>10</span>About</a><a class="btn yel" href="/pepes">Mint Soon</a></div><main>
+<div class="hero"><div class="wrap"><p class="kicker">Solana NFT · OpenSea Mint · $APEPE via Orynth</p>
+<h1>A LIVING<br><span>MEME POND.</span></h1>
+<p class="lead">One pond. One mood. One Pepe. Water changes every day, Pepe NFTs evolve with pond mood, token holders mint free.</p>
+<div class="cta"><a class="btn yel" href="/pepes">Meet Pepes</a><a class="btn cyan" href="/pond">Mood Board</a><a class="btn" href="/room">Pond Room</a><a class="btn pink" href="/tokenomics">$APEPE Plan</a></div></div>
+<div class="heroimg"><img src="/img/hero.jpg?v=1" width="1600" height="760" alt="AgentPepe psychedelic pond artwork with Pepe holding green orb"></div></div>
+<div class="stats"><div class="stat"><b>DAILY</b><span>Pond seal</span></div><div class="stat"><b>0</b><span>Minted</span></div><div class="stat"><b>FREE WL</b><span>$APEPE holders</span></div><div class="stat"><b>SOON</b><span>Public mint OpenSea</span></div></div>
+<section><div class="wrap"><p class="kicker">Mood Board</p><h2>POND MOOD <span>RUNS LOUD.</span></h2>
+<p class="sub">AgentPepe is a living meme pond tied to Solana NFTs. Each Pepe rests in a pond zone. Daily seal measures mood energy and pushes evolution.</p>
+<div class="map"><button class="zone" style="background:#14f195" onclick="pickZone(this,'Full Moon Frenzy',82)"><h3>Full Moon Frenzy</h3><p>Spiral sun loud, water electric, every lily pad bouncing.</p><div class="energy">MOOD ENERGY 82</div><div class="bar"><i style="width:82%"></i></div></button><button class="zone" style="background:#ff5fc8" onclick="pickZone(this,'Mushroom Glow',64)"><h3>Mushroom Glow</h3><p>Pink caps lit, slow ripples, deep green calm with neon edges.</p><div class="energy">MOOD ENERGY 64</div><div class="bar"><i style="width:64%"></i></div></button><button class="zone" style="background:#9945ff" onclick="pickZone(this,'UFO Drift',47)"><h3>UFO Drift</h3><p>Beam sweeping water, strange signals, Pepes staring upward.</p><div class="energy">MOOD ENERGY 47</div><div class="bar"><i style="width:47%"></i></div></button></div><div class="out" id="zoneOut">Tap a mood. Mood Board preview shows how loud pond water runs today.</div></div></section>
+<section class="alt"><div class="wrap"><p class="kicker">Evolution</p><h2>FOUR WAYS <span>TO GO COSMIC.</span></h2>
+<p class="sub">Eyes, outfit, aura shift as mood energy stacks. Rarest Pepes glow under spiral sun.</p>
+<div class="grid"><article class="card reveal"><img src="/img/class-0.jpg?v=1" width="640" height="640" alt="Tadpole Agent Pepe artwork"><div class="pad"><span class="tag">EVOLUTION 1</span><h3>Tadpole Agent</h3><p>Small frog, big plans. Every Pepe starts in Lily Shallows, sunglasses optional.</p></div></article><article class="card reveal"><img src="/img/class-1.jpg?v=1" width="640" height="640" alt="Pond Pepe Pepe artwork"><div class="pad"><span class="tag">EVOLUTION 2</span><h3>Pond Pepe</h3><p>Hoodie on, chain shining, mood rising. Pond Pepes read daily water like a chart.</p></div></article><article class="card reveal"><img src="/img/class-2.jpg?v=1" width="640" height="640" alt="Mood Rebel Pepe artwork"><div class="pad"><span class="tag">EVOLUTION 3</span><h3>Mood Rebel</h3><p>Spiral eyes, green orb charged. Rebels bend pond mood and headline nightly seal.</p></div></article><article class="card reveal"><img src="/img/class-3.jpg?v=1" width="640" height="640" alt="Cosmic Pepe Pepe artwork"><div class="pad"><span class="tag">EVOLUTION 4</span><h3>Cosmic Pepe</h3><p>Rarest evolution. Cosmic Pepes glow under spiral sun, UFO escorts included.</p></div></article></div></div></section>
+<section><div class="wrap"><p class="kicker">Mint Sequence</p><h2>TOKEN FIRST. <span>HOLDERS FREE.</span></h2>
+<div class="steps"><div class="step"><b>01</b><h3>$APEPE launches</h3><p>Token launches through Orynth on Solana.</p></div>
+<div class="step"><b>02</b><h3>Snapshot</h3><p>Holder snapshot locks free WL allocation.</p></div>
+<div class="step"><b>03</b><h3>Free WL mint</h3><p>Holders mint Pepes free on OpenSea.</p></div>
+<div class="step"><b>04</b><h3>Public mint</h3><p>Public mint follows on OpenSea. Price locks before mint.</p></div></div>
+<div class="tool reveal"><label for="wallet">Solana wallet checker</label>
+<div class="flex"><input id="wallet" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Solana wallet address"><button class="btn pink" onclick="checkWallet()">Check pond zone</button></div>
+<div class="out" id="checkOut">Preview assigns a pond zone and evolution path from your address. Holder snapshot after $APEPE launch decides free WL.</div></div></div></section>
+<section class="alt"><div class="wrap"><p class="kicker">Questions</p><h2>RIBBIT <span>ANSWERS.</span></h2><div class="faq">
+<details><summary>Where does mint happen?</summary><p>Mint runs on OpenSea, Solana collection. Website never asks for a seed phrase and never runs a browser mint.</p></details>
+<details><summary>Who mints free?</summary><p>$APEPE holders receive free WL allocation after token launch through Orynth on Solana. Threshold and allocation size lock before snapshot.</p></details>
+<details><summary>How do Pepes evolve?</summary><p>Daily pond seal reads mood energy. Loud mood days push Pepes from Tadpole Agent toward Pond Pepe, Mood Rebel, Cosmic Pepe.</p></details>
+<details><summary>What is Pond Room?</summary><p>Holder room for Pepe owners and agents: mood calls, seal watch, evolution flex. Room opens after mint; charter lives on Room page.</p></details>
+<details><summary>When does public mint open?</summary><p>Public mint follows holder WL on OpenSea. Price and schedule lock before mint and publish here plus X @agentpepeSOL.</p></details></div>
+<div class="cta"><button class="btn yel" onclick="copySummary()">Copy summary</button><a class="btn cyan" href="https://x.com/agentpepeSOL" rel="noopener">Follow @agentpepeSOL</a></div>
+<div class="out" id="copyOut">Share-ready summary copies in one tap.</div></div></section></main><footer><div class="fgrid">
+<div class="fbrand"><img src="/img/logo.png?v=1" width="56" height="56" alt="AgentPepe logo">
+<p><strong>AGENTPEPE</strong><br>A living meme pond.</p></div>
+<div><h4>Project</h4><a href="/pepes">Pepes</a><a href="/pond">Pond</a><a href="/room">Pond Room</a><a href="/census">Census</a><a href="/registry">Registry</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a></div>
+<div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="/docs">Docs</a></div>
+<div><h4>Contracts</h4><span>Token: Not Launched</span><span>Collection: Not Deployed</span><a href="/swap">Swap: Pool Soon</a><a href="https://www.orynth.dev" rel="noopener">Orynth Launchpad</a><a href="https://x.com/agentpepeSOL" rel="noopener">X @agentpepeSOL</a><span>Mint venue: OpenSea</span></div></div>
+<button class="totop" id="toTop" aria-label="Back to top">↑</button>
+<div class="fbar"><span>Daily Pond Seal</span><span>agentpepe.fun</span></div></footer>
+<script src="/js/app.js?v=1"></script></body></html>
