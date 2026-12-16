@@ -19,7 +19,7 @@ window.calcWL=function(){const n=parseFloat(document.getElementById('hold').valu
 window.pickZone=function(el,name,energy){document.querySelectorAll('.zone').forEach(z=>z.style.outline='');el.style.outline='4px solid #f0b90b';
  const out=document.getElementById('zoneOut');if(out)out.innerHTML='<b>'+name+'</b> · 池塘情绪能量 <b>'+energy+'</b> · 情绪高涨的日子，栖息于此的佩佩进化更快。池塘封印每天 00:00 UTC 重置。'};
 window.filterReg=function(q){q=q.toLowerCase();document.querySelectorAll('#regRows .row').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
-window.copySummary=function(){const t='AgentPepe：BNB Chain 上一座活着的迷因池塘。佩佩 NFT 随每日池塘情绪进化，在 OpenSea 铸造。$APEPE 通过 Flap 发行，持币者免费白名单铸造，公开铸造随后开启。agentpepe.fun';
+window.copySummary=function(){const t='AgentPepe：BNB Chain 上一座活着的迷因池塘。佩佩 NFT 随每日池塘情绪进化，在 OpenSea 铸造。$APEPE 通过 Flap 发行，持币者免费白名单铸造，公开铸造随后开启。agentpepe.fun · x.com/agenticpepe';
  navigator.clipboard&&navigator.clipboard.writeText(t);const o=document.getElementById('copyOut');if(o)o.innerHTML='简介已复制：<b>'+t+'</b>'};
 window.checkSwap=function(){const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
  if(!v){out.innerHTML='请粘贴代币地址进行检查。';return}
