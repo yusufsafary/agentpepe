@@ -2,7 +2,7 @@
 A living meme pond on Solana. Pepe NFTs evolve with daily pond mood.
 Products: Mood Board, Pond Room holder space, Registry, daily pond seal.
 Mint venue: OpenSea. Status: Mint Soon, 0 minted.
-Token: $APEPE via Orynth on Solana, Not Launched. Holders receive free WL mint allocation after snapshot. Public mint follows on OpenSea.
+Token: $APEPE via Flap on BNB Chain, Not Launched. Holders receive free WL mint allocation after snapshot. Public mint follows on OpenSea.
 Price, WL threshold, allocation size, schedule lock before mint.
 Pond zones: Lily Shallows, Mushroom Bank, Spiral Deep. Daily seal 00:00 UTC.
 Evolutions: Tadpole Agent, Pond Pepe, Mood Rebel, Cosmic Pepe.

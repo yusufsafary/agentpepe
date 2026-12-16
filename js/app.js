@@ -19,8 +19,8 @@ window.calcWL=function(){const n=parseFloat(document.getElementById('hold').valu
 window.pickZone=function(el,name,energy){document.querySelectorAll('.zone').forEach(z=>z.style.outline='');el.style.outline='4px solid #ffe81f';
  const out=document.getElementById('zoneOut');if(out)out.innerHTML='<b>'+name+'</b> · Pond mood energy <b>'+energy+'</b> · Pepes resting here evolve faster on loud mood days. Pond seal resets daily at 00:00 UTC.'};
 window.filterReg=function(q){q=q.toLowerCase();document.querySelectorAll('#regRows .row').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
-window.copySummary=function(){const t='AgentPepe: a living meme pond on Solana. Pepe NFTs evolve with daily pond mood, mint on OpenSea. $APEPE via Orynth, holders mint free WL, public mint follows. agentpepe.fun';
+window.copySummary=function(){const t='AgentPepe: a living meme pond on Solana. Pepe NFTs evolve with daily pond mood, mint on OpenSea. $APEPE via Flap, holders mint free WL, public mint follows. agentpepe.fun';
  navigator.clipboard&&navigator.clipboard.writeText(t);const o=document.getElementById('copyOut');if(o)o.innerHTML='Summary copied: <b>'+t+'</b>'};
 window.checkSwap=function(){const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
  if(!v){out.innerHTML='Paste a token address to check.';return}
- out.innerHTML='Official $APEPE contract: <b>Not Launched</b>. Any live token claiming AgentPepe today is an imitation. Pool opens after Orynth launch.'};
+ out.innerHTML='Official $APEPE contract: <b>Not Launched</b>. Any live token claiming AgentPepe today is an imitation. Pool opens after Flap launch.'};
