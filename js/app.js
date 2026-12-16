@@ -6,21 +6,21 @@ addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scroll
 topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-function solanaValid(a){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a.trim())}
+function evmValid(a){return /^0x[0-9a-fA-F]{40}$/.test(a.trim())}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-const districts=['Lily Shallows','Mushroom Bank','Spiral Deep'];
-const verdicts=['Tadpole Agent','Pond Pepe','Mood Rebel','Cosmic Pepe'];
+const districts=['睡莲浅滩','蘑菇岸','螺旋深水'];
+const verdicts=['蝌蚪特工','池塘佩佩','情绪叛逆者','宇宙佩佩'];
 window.checkWallet=function(){const v=document.getElementById('wallet').value.trim();const out=document.getElementById('checkOut');
- if(!solanaValid(v)){out.innerHTML='Enter a valid Solana address, 32 to 44 base58 characters.';return}
- const h=hash(v);out.innerHTML='Pond zone preview: <b>'+districts[h%3]+'</b> · Punk energy <b>'+(h%100)+'</b> · Evolution path <b>'+verdicts[h%4]+'</b><br>Preview only. No seat promised. Holder snapshot decides free WL after $APEPE launch.'};
+ if(!evmValid(v)){out.innerHTML='请输入有效的 BNB Chain 地址，格式为 0x 加 40 位十六进制字符。';return}
+ const h=hash(v);out.innerHTML='池塘区域预览：<b>'+districts[h%3]+'</b> · 情绪能量 <b>'+(h%100)+'</b> · 进化路线 <b>'+verdicts[h%4]+'</b><br>仅供预览，不承诺名额。$APEPE 发行后的持币快照决定免费白名单。'};
 window.calcWL=function(){const n=parseFloat(document.getElementById('hold').value||'0');const out=document.getElementById('calcOut');
- if(!(n>0)){out.innerHTML='Enter a $APEPE amount above zero.';return}
- out.innerHTML='Holding <b>'+n.toLocaleString('en-US')+' $APEPE</b>. Free WL threshold locks before snapshot. Allocation size locks before mint. No seat promised from preview math.'};
-window.pickZone=function(el,name,energy){document.querySelectorAll('.zone').forEach(z=>z.style.outline='');el.style.outline='4px solid #ffe81f';
- const out=document.getElementById('zoneOut');if(out)out.innerHTML='<b>'+name+'</b> · Pond mood energy <b>'+energy+'</b> · Pepes resting here evolve faster on loud mood days. Pond seal resets daily at 00:00 UTC.'};
+ if(!(n>0)){out.innerHTML='请输入大于零的 $APEPE 数量。';return}
+ out.innerHTML='持仓 <b>'+n.toLocaleString('zh-CN')+' $APEPE</b>。免费白名单门槛将在快照前锁定，分配数量将在铸造前锁定。预览计算不承诺名额。'};
+window.pickZone=function(el,name,energy){document.querySelectorAll('.zone').forEach(z=>z.style.outline='');el.style.outline='4px solid #f0b90b';
+ const out=document.getElementById('zoneOut');if(out)out.innerHTML='<b>'+name+'</b> · 池塘情绪能量 <b>'+energy+'</b> · 情绪高涨的日子，栖息于此的佩佩进化更快。池塘封印每天 00:00 UTC 重置。'};
 window.filterReg=function(q){q=q.toLowerCase();document.querySelectorAll('#regRows .row').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
-window.copySummary=function(){const t='AgentPepe: a living meme pond on Solana. Pepe NFTs evolve with daily pond mood, mint on OpenSea. $APEPE via Flap, holders mint free WL, public mint follows. agentpepe.fun';
- navigator.clipboard&&navigator.clipboard.writeText(t);const o=document.getElementById('copyOut');if(o)o.innerHTML='Summary copied: <b>'+t+'</b>'};
+window.copySummary=function(){const t='AgentPepe：BNB Chain 上一座活着的迷因池塘。佩佩 NFT 随每日池塘情绪进化，在 OpenSea 铸造。$APEPE 通过 Flap 发行，持币者免费白名单铸造，公开铸造随后开启。agentpepe.fun';
+ navigator.clipboard&&navigator.clipboard.writeText(t);const o=document.getElementById('copyOut');if(o)o.innerHTML='简介已复制：<b>'+t+'</b>'};
 window.checkSwap=function(){const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
- if(!v){out.innerHTML='Paste a token address to check.';return}
- out.innerHTML='Official $APEPE contract: <b>Not Launched</b>. Any live token claiming AgentPepe today is an imitation. Pool opens after Flap launch.'};
+ if(!v){out.innerHTML='请粘贴代币地址进行检查。';return}
+ out.innerHTML='官方 $APEPE 合约：<b>尚未发行</b>。今天任何自称 AgentPepe 的在售代币都是仿冒品。Flap 发行后官方池子才会开启。'};

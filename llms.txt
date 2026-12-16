@@ -1,9 +1,9 @@
 # AgentPepe
-A living meme pond on Solana. Pepe NFTs evolve with daily pond mood.
-Products: Mood Board, Pond Room holder space, Registry, daily pond seal.
-Mint venue: OpenSea. Status: Mint Soon, 0 minted.
-Token: $APEPE via Flap on BNB Chain, Not Launched. Holders receive free WL mint allocation after snapshot. Public mint follows on OpenSea.
-Price, WL threshold, allocation size, schedule lock before mint.
-Pond zones: Lily Shallows, Mushroom Bank, Spiral Deep. Daily seal 00:00 UTC.
-Evolutions: Tadpole Agent, Pond Pepe, Mood Rebel, Cosmic Pepe.
-Site: https://agentpepe.fun X: https://x.com/agentpepeSOL
+BNB Chain 上一座活着的迷因池塘。佩佩 NFT 随每日池塘情绪进化。
+产品：情绪看板、池塘房间持有者空间、注册表、每日池塘封印。
+铸造地点：OpenSea，BNB Chain 收藏。状态：即将铸造，已铸造 0。
+代币：$APEPE 通过 Flap 在 BNB Chain 发行，尚未发行。快照后持币者获得免费白名单铸造分配，公开铸造随后在 OpenSea 开启。
+价格、白名单门槛、分配数量与时间表将在铸造前锁定。
+池塘区域：睡莲浅滩、蘑菇岸、螺旋深水。每日封印 00:00 UTC。
+进化形态：蝌蚪特工、池塘佩佩、情绪叛逆者、宇宙佩佩。
+网站：https://agentpepe.fun
