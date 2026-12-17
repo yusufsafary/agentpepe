@@ -78,3 +78,12 @@ footer .fgrid a:hover{opacity:1;color:#ccff00}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr}section{padding:46px 0}.btn{padding:13px 22px}.tool{padding:22px}}
 @media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #14042e}.card:hover{transform:translateY(-4px)}}
 .card{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:center;background:#fff;border:3px solid #14042e;border-radius:26px;box-shadow:8px 8px 0 #14042e;padding:26px;margin-top:32px;color:#14042e}
+.pepe-stage{position:relative}.pepe-stage img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid #14042e;border-radius:22px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-12px) rotate(.6deg)}}
+.bubble{position:absolute;left:12px;right:12px;bottom:12px;background:#f4ffe9;border:3px solid #14042e;border-radius:18px;padding:13px 16px;font-weight:700;box-shadow:4px 4px 0 #14042e}
+.meters{display:grid;gap:12px;margin:18px 0}.meter label{display:flex;justify-content:space-between;font-family:Mono,"Noto Sans SC",sans-serif;font-size:13px;margin-bottom:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.mission{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border:3px solid #14042e;border-radius:18px;background:#fff;margin-top:14px;color:#14042e;flex-wrap:wrap}
+.mission.done{opacity:.62}.mission b{font-size:17px}.mission span{display:block;font-size:14px;opacity:.85}
+@media(max-width:820px){.game{grid-template-columns:1fr;padding:20px}}
+@media(prefers-reduced-motion:reduce){.pepe-stage img{animation:none}}
