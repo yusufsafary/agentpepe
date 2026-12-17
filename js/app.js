@@ -31,7 +31,7 @@ window.renderGame=function(){const st=loadState();const has=!!st;
  document.querySelectorAll('[data-game-mood-num]').forEach(e=>e.textContent=(has?st.mood:50)+' / 100');
  document.querySelectorAll('[data-game-energy]').forEach(e=>e.style.width=(has?st.energy:50)+'%');
  document.querySelectorAll('[data-game-energy-num]').forEach(e=>e.textContent=(has?st.energy:50)+' / 100');
- const img=document.getElementById('pepeImg');if(img&&has)img.src='/img/class-'+stageOf(st.points)+'.jpg?v=7';
+ const img=document.getElementById('pepeImg');if(img&&has)img.src='/img/class-'+stageOf(st.points)+'.jpg?v=8';
  const box=document.getElementById('missions');
  if(box){if(!has){box.innerHTML='<div class="out">先在上方用智能体登录，每日任务随即出现。</div>'}
  else{box.innerHTML=dailyMissions(st).map(m=>{const done=st.done.includes(m[0]);
@@ -82,7 +82,7 @@ window.calcHolder=function(){const n=parseFloat(document.getElementById('hold').
 window.pickZone=function(el,name,energy){document.querySelectorAll('.zone').forEach(z=>z.style.outline='');el.style.outline='4px solid #ccff00';
  const out=document.getElementById('zoneOut');if(out)out.innerHTML='<b>'+name+'</b> · 池塘情绪能量 <b>'+energy+'</b> · 情绪高涨的日子，佩佩心情涨得更快。每日任务每天 00:00 UTC 刷新。'};
 window.filterReg=function(q){q=q.toLowerCase();document.querySelectorAll('#regRows .row').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
-window.copySummary=function(){const t='AgentPepe：住在你钱包里的佩佩伙伴。用智能体登录，陪它玩心情、等级与每日任务，顺便听它吐槽你的钱包。$APEPE 将通过 Orynth 在 Robinhood Chain 发行。agentpepe.fun · x.com/agenticpepe';
+window.copySummary=function(){const t='AgentPepe：住在你钱包里的佩佩伙伴。用智能体登录，陪它玩心情、等级与每日任务，顺便听它吐槽你的钱包。$APEPE 将通过 Orynth 在 Robinhood Chain 发行。agentpepe.fun · x.com/agentpepeRH';
  navigator.clipboard&&navigator.clipboard.writeText(t);const o=document.getElementById('copyOut');if(o)o.innerHTML='简介已复制：<b>'+t+'</b>'};
 window.checkSwap=function(){const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
  if(!v){out.innerHTML='请粘贴代币地址进行检查。';return}

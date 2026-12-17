@@ -5,4 +5,4 @@
 代币：$APEPE 尚未发行，将通过 Orynth 在 Robinhood Chain 发行。官方合约尚不存在，发行时公布。总供应量 1,000,000,000。持币者将解锁高级心情与任务加成，门槛在发行后锁定。
 游戏积分仅为游戏记录，不承诺奖励。每日任务 00:00 UTC 刷新。
 网站：https://agentpepe.fun
-X：https://x.com/agenticpepe
+X：https://x.com/agentpepeRH
