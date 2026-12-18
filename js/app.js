@@ -7,7 +7,7 @@ topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('DOMContentLoaded',()=>{if(window.renderGame)renderGame()});
-function evmValid(a){return /^0x[0-9a-fA-F]{40}$/.test(a.trim())}
+function solValid(a){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a.trim())}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const districts=['睡莲浅滩','蘑菇岸','螺旋深水'];
 const verdicts=['蝌蚪特工','池塘佩佩','情绪叛逆者','宇宙佩佩'];
@@ -31,7 +31,7 @@ window.renderGame=function(){const st=loadState();const has=!!st;
  document.querySelectorAll('[data-game-mood-num]').forEach(e=>e.textContent=(has?st.mood:50)+' / 100');
  document.querySelectorAll('[data-game-energy]').forEach(e=>e.style.width=(has?st.energy:50)+'%');
  document.querySelectorAll('[data-game-energy-num]').forEach(e=>e.textContent=(has?st.energy:50)+' / 100');
- const img=document.getElementById('pepeImg');if(img&&has)img.src='/img/class-'+stageOf(st.points)+'.jpg?v=8';
+ const img=document.getElementById('pepeImg');if(img&&has)img.src='/img/class-'+stageOf(st.points)+'.jpg?v=9';
  const box=document.getElementById('missions');
  if(box){if(!has){box.innerHTML='<div class="out">先在上方用智能体登录，每日任务随即出现。</div>'}
  else{box.innerHTML=dailyMissions(st).map(m=>{const done=st.done.includes(m[0]);
@@ -41,9 +41,9 @@ window.renderGame=function(){const st=loadState();const has=!!st;
 window.loginAgent=function(){const nameEl=document.getElementById('agentName');const wEl=document.getElementById('wallet');
  const agent=(nameEl&&nameEl.value.trim())||'佩佩智能体';const wallet=wEl?wEl.value.trim():'';
  const out=document.getElementById('loginOut');
- if(!evmValid(wallet)){if(out)out.innerHTML='请输入有效的 Robinhood Chain 地址，格式为 0x 加 40 位十六进制字符。本站绝不索要助记词或私钥。';return}
+ if(!solValid(wallet)){if(out)out.innerHTML='请输入有效的 Solana 地址，格式为 32 至 44 位 Base58 字符。本站绝不索要助记词或私钥。';return}
  let st=loadState();
- if(!st||st.wallet.toLowerCase()!==wallet.toLowerCase())st=freshState(agent,wallet);else st.agent=agent;
+ if(!st||st.wallet!==wallet)st=freshState(agent,wallet);else st.agent=agent;
  st=ensureDay(st);saveState(st);renderGame();
  if(out)out.innerHTML='登录成功：<b>'+st.agent+'</b> 的佩佩已住进钱包。心情 <b>'+st.mood+'</b>，精力 <b>'+st.energy+'</b>。'};
 function act(kind){let st=loadState();const out=document.getElementById('loginOut');
@@ -63,26 +63,26 @@ window.completeMission=function(id){let st=loadState();if(!st)return;st=ensureDa
  say(st,'任务完成，+20 积分。离下一阶段又近一步，呱！');saveState(st);renderGame()};
 window.walletMood=async function(){const wEl=document.getElementById('wallet');const out=document.getElementById('walletOut');
  let st=loadState();const wallet=(wEl&&wEl.value.trim())||(st&&st.wallet)||'';
- if(!evmValid(wallet)){out.innerHTML='请输入有效的 Robinhood Chain 地址。本站只读取公开余额，绝不索要助记词或私钥。';return}
+ if(!solValid(wallet)){out.innerHTML='请输入有效的 Solana 地址。本站只读取公开余额，绝不索要助记词或私钥。';return}
  out.innerHTML='佩佩正在探头看你的钱包…';
- try{const res=await fetch('https://rpc.mainnet.chain.robinhood.com',{method:'POST',headers:{'content-type':'application/json'},
-  body:JSON.stringify([{jsonrpc:'2.0',id:1,method:'eth_getBalance',params:[wallet,'latest']},{jsonrpc:'2.0',id:2,method:'eth_getTransactionCount',params:[wallet,'latest']}])});
-  const data=await res.json();const bal=Number(BigInt(data[0].result))/1e18;const nonce=parseInt(data[1].result,16);
+ try{const res=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify([{jsonrpc:'2.0',id:1,method:'getBalance',params:[wallet]},{jsonrpc:'2.0',id:2,method:'getSignaturesForAddress',params:[wallet,{limit:1000}]}])});
+  const data=await res.json();const bal=data[0].result.value/1e9;const nonce=data[1].result.length;
   let comment;if(bal===0)comment='钱包空空，池塘也空空。先别急，陪我玩任务，机会慢慢来。';
-  else if(bal<0.001)comment='只有一点点 ETH，像池塘边的一滴水。省着点用，呱。';
-  else if(bal<0.01)comment='有点底子了。迷因机会来之前，先核对官方链接。';
-  else if(bal<0.1)comment='钱包挺精神。记住仓位管理，别让情绪替你下单。';
+  else if(bal<0.01)comment='只有一点点 SOL，像池塘边的一滴水。省着点用，呱。';
+  else if(bal<0.1)comment='有点底子了。迷因机会来之前，先核对官方链接。';
+  else if(bal<1)comment='钱包挺精神。记住仓位管理，别让情绪替你下单。';
   else comment='大钱包！佩佩肃然起敬。越有钱越要冷静，仿冒代币最爱盯大钱包。';
-  out.innerHTML='佩佩说：<b>'+comment+'</b><br>Robinhood Chain 余额：<b>'+bal.toFixed(6)+' ETH</b> · 已发送交易：<b>'+nonce+'</b>';
+  out.innerHTML='佩佩说：<b>'+comment+'</b><br>Solana 余额：<b>'+bal.toFixed(6)+' SOL</b> · 近期链上活动：<b>'+(nonce>=1000?'1000+':nonce)+'</b>';
   if(st){st=ensureDay(st);say(st,comment);saveState(st);renderGame()}
  }catch(e){out.innerHTML='链上读取失败，佩佩没看清钱包。稍后再试，或检查网络。'}};
 window.calcHolder=function(){const n=parseFloat(document.getElementById('hold').value||'0');const out=document.getElementById('calcOut');
  if(!(n>0)){out.innerHTML='请输入大于零的 $APEPE 数量。';return}
  out.innerHTML='持仓预览 <b>'+n.toLocaleString('zh-CN')+' $APEPE</b>。高级心情与任务加成的门槛将在发行后锁定，预览不承诺权益。'};
-window.pickZone=function(el,name,energy){document.querySelectorAll('.zone').forEach(z=>z.style.outline='');el.style.outline='4px solid #ccff00';
+window.pickZone=function(el,name,energy){document.querySelectorAll('.zone').forEach(z=>z.style.outline='');el.style.outline='4px solid #14f195';
  const out=document.getElementById('zoneOut');if(out)out.innerHTML='<b>'+name+'</b> · 池塘情绪能量 <b>'+energy+'</b> · 情绪高涨的日子，佩佩心情涨得更快。每日任务每天 00:00 UTC 刷新。'};
 window.filterReg=function(q){q=q.toLowerCase();document.querySelectorAll('#regRows .row').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
-window.copySummary=function(){const t='AgentPepe：住在你钱包里的佩佩伙伴。用智能体登录，陪它玩心情、等级与每日任务，顺便听它吐槽你的钱包。$APEPE 将通过 Orynth 在 Robinhood Chain 发行。agentpepe.fun · x.com/agentpepeRH';
+window.copySummary=function(){const t='AgentPepe：住在你钱包里的佩佩伙伴。用智能体登录，陪它玩心情、等级与每日任务，顺便听它吐槽你的钱包。$APEPE 将通过 Orynth 在 Solana 发行。agentpepe.fun · x.com/agentpepeRH';
  navigator.clipboard&&navigator.clipboard.writeText(t);const o=document.getElementById('copyOut');if(o)o.innerHTML='简介已复制：<b>'+t+'</b>'};
 window.checkSwap=function(){const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
  if(!v){out.innerHTML='请粘贴代币地址进行检查。';return}
